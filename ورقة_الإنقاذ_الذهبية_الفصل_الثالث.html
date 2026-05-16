@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ورقة الإنقاذ الذهبية – الفصل الثالث: التفكير النقدي</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #FFD700;
+    --gold2: #FFC200;
+    --gold3: #FFB800;
+    --gold-dark: #B8860B;
+    --gold-light: #FFF5CC;
+    --gold-pale: #FFFDE7;
+    --neon-gold: #FFE033;
+    --cream: #FFFCF0;
+    --sky: #E3F6FF;
+    --mint: #E6FFF5;
+    --rose: #FFF0F3;
+    --lavender: #F3F0FF;
+    --text-dark: #2D1B00;
+    --text-mid: #5C3D00;
+    --shadow-gold: 0 0 18px rgba(255,215,0,0.55), 0 0 40px rgba(255,200,0,0.25);
+    --shadow-card: 0 4px 24px rgba(180,130,0,0.13);
+    --border-gold: 2.5px solid var(--gold2);
+    --radius: 18px;
+    --radius-sm: 10px;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Cairo', 'Tajawal', sans-serif;
+    background: linear-gradient(145deg, #FFF8DC 0%, #FFFDE7 40%, #E3F6FF 100%);
+    min-height: 100vh;
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ===== HERO HEADER ===== */
+  .hero {
+    background: linear-gradient(135deg, #B8860B 0%, #FFD700 35%, #FFC107 65%, #FF8F00 100%);
+    padding: 38px 20px 32px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 6px 40px rgba(180,130,0,0.35);
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      45deg, transparent, transparent 12px,
+      rgba(255,255,255,0.07) 12px, rgba(255,255,255,0.07) 24px
+    );
+    pointer-events: none;
+  }
+  .hero-sparkles {
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .sparkle {
+    position: absolute;
+    width: 6px; height: 6px;
+    background: white;
+    border-radius: 50%;
+    animation: sparkle-float 3s infinite ease-in-out;
+    opacity: 0.7;
+  }
+  .sparkle:nth-child(1) { top: 15%; left: 8%; animation-delay: 0s; }
+  .sparkle:nth-child(2) { top: 30%; left: 92%; animation-delay: 0.5s; }
+  .sparkle:nth-child(3) { top: 70%; left: 5%; animation-delay: 1s; }
+  .sparkle:nth-child(4) { top: 80%; left: 88%; animation-delay: 1.5s; }
+  .sparkle:nth-child(5) { top: 50%; left: 50%; animation-delay: 2s; width:10px; height:10px; }
+  @keyframes sparkle-float {
+    0%,100% { transform: scale(1) translateY(0); opacity:0.7; }
+    50% { transform: scale(1.8) translateY(-8px); opacity:1; }
+  }
+  .hero-warning {
+    display: inline-block;
+    background: rgba(0,0,0,0.18);
+    color: #fff;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 5px 18px;
+    border-radius: 30px;
+    margin-bottom: 14px;
+    border: 1.5px solid rgba(255,255,255,0.4);
+  }
+  .hero-title {
+    font-size: clamp(1.35rem, 5vw, 2.4rem);
+    font-weight: 900;
+    color: #fff;
+    text-shadow: 0 2px 12px rgba(100,60,0,0.4), 0 0 30px rgba(255,240,100,0.5);
+    line-height: 1.45;
+    margin-bottom: 10px;
+    animation: title-pulse 2.5s ease-in-out infinite;
+  }
+  @keyframes title-pulse {
+    0%,100% { text-shadow: 0 2px 12px rgba(100,60,0,0.4), 0 0 30px rgba(255,240,100,0.5); }
+    50% { text-shadow: 0 2px 20px rgba(100,60,0,0.5), 0 0 60px rgba(255,240,100,0.9); }
+  }
+  .hero-sub {
+    color: rgba(255,255,255,0.92);
+    font-size: clamp(0.85rem, 2.5vw, 1.1rem);
+    font-weight: 600;
+    margin-top: 6px;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(255,255,255,0.22);
+    border: 1.5px solid rgba(255,255,255,0.5);
+    border-radius: 30px;
+    padding: 6px 18px;
+    font-size: 0.82rem; font-weight: 700; color: #fff;
+    margin-top: 14px; backdrop-filter: blur(6px);
+  }
+
+  /* ===== NAVIGATION TABS ===== */
+  .nav-tabs {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    padding: 18px 16px 10px;
+    background: rgba(255,248,200,0.7);
+    border-bottom: 2px solid var(--gold2);
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(10px);
+  }
+  .nav-tab {
+    padding: 8px 16px;
+    border-radius: 30px;
+    border: 2px solid var(--gold2);
+    background: white;
+    color: var(--text-mid);
+    font-size: 0.8rem; font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s;
+    font-family: 'Cairo', sans-serif;
+    white-space: nowrap;
+  }
+  .nav-tab:hover, .nav-tab.active {
+    background: var(--gold);
+    color: var(--text-dark);
+    box-shadow: var(--shadow-gold);
+    transform: translateY(-2px);
+  }
+
+  /* ===== MAIN CONTAINER ===== */
+  .container { max-width: 900px; margin: 0 auto; padding: 24px 14px 60px; }
+
+  /* ===== SECTION PANELS ===== */
+  .section-panel { display: none; animation: fadeIn 0.4s ease; }
+  .section-panel.active { display: block; }
+  @keyframes fadeIn { from { opacity:0; transform: translateY(12px); } to { opacity:1; transform: none; } }
+
+  /* ===== GOLD SECTION HEADER ===== */
+  .section-header {
+    background: linear-gradient(135deg, #B8860B, #FFD700 60%, #FFC107);
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    margin-bottom: 22px;
+    box-shadow: var(--shadow-gold);
+    position: relative; overflow: hidden;
+  }
+  .section-header::after {
+    content: '✦';
+    position: absolute; left: 18px; top: 50%; transform: translateY(-50%);
+    font-size: 2.5rem; opacity: 0.18; color: white;
+  }
+  .section-header h2 {
+    font-size: clamp(1.1rem, 3.5vw, 1.5rem);
+    font-weight: 900; color: white;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+  .section-header p { color: rgba(255,255,255,0.9); font-size: 0.88rem; margin-top: 5px; font-weight: 600; }
+
+  /* ===== GOLD CARD ===== */
+  .gold-card {
+    background: white;
+    border: var(--border-gold);
+    border-radius: var(--radius);
+    padding: 22px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow-card), 0 0 0 1px rgba(255,215,0,0.15);
+    position: relative;
+    transition: box-shadow 0.25s, transform 0.25s;
+  }
+  .gold-card:hover {
+    box-shadow: var(--shadow-gold), var(--shadow-card);
+    transform: translateY(-2px);
+  }
+  .gold-card-title {
+    font-size: 1.05rem; font-weight: 800;
+    color: var(--gold-dark);
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 2px dashed var(--gold2);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .gold-card-title .icon { font-size: 1.3rem; }
+
+  /* ===== IMPORTANCE ITEMS ===== */
+  .importance-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 14px;
+  }
+  .imp-item {
+    background: linear-gradient(135deg, var(--gold-pale), #FFFDE7);
+    border: 2px solid var(--gold2);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    display: flex; gap: 12px; align-items: flex-start;
+    box-shadow: 0 2px 12px rgba(255,200,0,0.12);
+    transition: all 0.2s;
+  }
+  .imp-item:hover { box-shadow: var(--shadow-gold); transform: translateY(-2px); }
+  .imp-num {
+    background: var(--gold);
+    color: var(--text-dark);
+    font-weight: 900; font-size: 0.85rem;
+    min-width: 28px; height: 28px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 0 8px rgba(255,215,0,0.5);
+  }
+  .imp-text { font-size: 0.88rem; font-weight: 600; color: var(--text-dark); line-height: 1.6; }
+
+  /* ===== TABLE ===== */
+  .gold-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+    font-size: 0.85rem;
+  }
+  .gold-table thead tr {
+    background: linear-gradient(90deg, #B8860B, #FFD700);
+  }
+  .gold-table thead th {
+    padding: 14px 16px;
+    color: white; font-weight: 800;
+    text-align: right;
+    font-size: 0.9rem;
+  }
+  .gold-table tbody tr:nth-child(even) { background: var(--gold-pale); }
+  .gold-table tbody tr:nth-child(odd) { background: white; }
+  .gold-table tbody tr:hover { background: #FFF8CC; }
+  .gold-table tbody td {
+    padding: 12px 16px;
+    border-bottom: 1px solid rgba(255,200,0,0.2);
+    color: var(--text-dark);
+    font-weight: 600;
+    vertical-align: top;
+    line-height: 1.7;
+  }
+  .gold-table tbody td:first-child {
+    font-weight: 800; color: var(--gold-dark);
+    min-width: 140px;
+  }
+
+  /* ===== ACCORDION ===== */
+  .accordion { margin-bottom: 12px; }
+  .accordion-header {
+    background: linear-gradient(90deg, var(--gold-pale), #FFFDE7);
+    border: 2px solid var(--gold2);
+    border-radius: var(--radius-sm);
+    padding: 14px 18px;
+    cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center;
+    font-weight: 800; font-size: 0.92rem;
+    color: var(--text-dark);
+    transition: all 0.2s;
+    user-select: none;
+  }
+  .accordion-header:hover { background: var(--gold); box-shadow: var(--shadow-gold); }
+  .accordion-header .chevron { transition: transform 0.3s; font-size: 1rem; }
+  .accordion-header.open .chevron { transform: rotate(180deg); }
+  .accordion-body {
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.3s;
+    background: white;
+    border: 2px solid var(--gold2); border-top: none;
+    border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+    padding: 0 18px;
+  }
+  .accordion-body.open {
+    max-height: 2000px;
+    padding: 18px;
+  }
+  .accordion-body p, .accordion-body li { font-size: 0.88rem; font-weight: 600; color: var(--text-dark); line-height: 1.8; }
+  .accordion-body ul { padding-right: 18px; }
+  .accordion-body li { margin-bottom: 6px; }
+
+  /* ===== COMPARISON TABLE ===== */
+  .compare-table {
+    width: 100%; border-collapse: separate; border-spacing: 0;
+    border-radius: var(--radius); overflow: hidden;
+    font-size: 0.82rem; box-shadow: var(--shadow-card);
+  }
+  .compare-table thead tr { background: linear-gradient(90deg, #B8860B, #FFD700); }
+  .compare-table thead th {
+    padding: 13px 14px; color: white; font-weight: 800;
+    text-align: center; font-size: 0.88rem;
+  }
+  .compare-table tbody tr:nth-child(even) td:first-child { background: #E8F5E9; }
+  .compare-table tbody tr:nth-child(even) td:last-child { background: #FFEBE9; }
+  .compare-table tbody tr:nth-child(odd) td:first-child { background: #F0FFF4; }
+  .compare-table tbody tr:nth-child(odd) td:last-child { background: #FFF5F5; }
+  .compare-table tbody td {
+    padding: 11px 14px; font-weight: 600; color: var(--text-dark);
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+    line-height: 1.6; vertical-align: top;
+  }
+  .compare-table .label-cell {
+    background: var(--gold-pale) !important;
+    font-weight: 800; color: var(--gold-dark);
+    text-align: center; font-size: 0.8rem;
+    white-space: nowrap;
+  }
+
+  /* ===== CRITERIA BADGES ===== */
+  .criteria-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 12px;
+  }
+  .criteria-badge {
+    background: linear-gradient(135deg, #FFF8CC, #FFE082);
+    border: 2px solid var(--gold2);
+    border-radius: var(--radius-sm);
+    padding: 14px 12px;
+    text-align: center;
+    box-shadow: 0 0 12px rgba(255,200,0,0.2);
+    transition: all 0.2s;
+  }
+  .criteria-badge:hover { box-shadow: var(--shadow-gold); transform: scale(1.04); }
+  .criteria-badge .icon { font-size: 1.6rem; margin-bottom: 6px; }
+  .criteria-badge .ar { font-size: 0.88rem; font-weight: 800; color: var(--text-dark); }
+  .criteria-badge .en { font-size: 0.75rem; color: var(--gold-dark); font-weight: 700; margin-top: 2px; }
+
+  /* ===== TRAITS GRID ===== */
+  .traits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 10px;
+  }
+  .trait-chip {
+    background: white;
+    border: 2px solid var(--gold2);
+    border-radius: 30px;
+    padding: 9px 14px;
+    font-size: 0.83rem; font-weight: 700;
+    color: var(--text-dark);
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(255,200,0,0.12);
+    transition: all 0.2s;
+  }
+  .trait-chip:hover { background: var(--gold); box-shadow: var(--shadow-gold); }
+
+  /* ===== STEPS ===== */
+  .steps-flow {
+    display: flex; flex-direction: column; gap: 0;
+  }
+  .step-item {
+    display: flex; gap: 16px; align-items: flex-start;
+    position: relative; padding-bottom: 20px;
+  }
+  .step-item::before {
+    content: '';
+    position: absolute; right: 19px; top: 44px; bottom: 0;
+    width: 2px; background: var(--gold2);
+  }
+  .step-item:last-child::before { display: none; }
+  .step-item:last-child { padding-bottom: 0; }
+  .step-num {
+    background: linear-gradient(135deg, #B8860B, #FFD700);
+    color: white; font-weight: 900; font-size: 0.9rem;
+    min-width: 40px; height: 40px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 0 14px rgba(255,200,0,0.5);
+    z-index: 1;
+  }
+  .step-content {
+    background: white; border: 2px solid var(--gold2);
+    border-radius: var(--radius-sm);
+    padding: 12px 16px; flex: 1;
+    box-shadow: 0 2px 10px rgba(255,200,0,0.1);
+  }
+  .step-content .step-title { font-size: 0.88rem; font-weight: 800; color: var(--gold-dark); margin-bottom: 4px; }
+  .step-content .step-desc { font-size: 0.83rem; font-weight: 600; color: var(--text-dark); line-height: 1.6; }
+
+  /* ===== QUIZ SECTION ===== */
+  .quiz-controls {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-bottom: 20px; align-items: center;
+  }
+  .quiz-filter-btn {
+    padding: 8px 18px;
+    border: 2px solid var(--gold2);
+    border-radius: 30px;
+    background: white;
+    color: var(--text-mid);
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.82rem; font-weight: 700;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .quiz-filter-btn.active, .quiz-filter-btn:hover {
+    background: var(--gold); color: var(--text-dark);
+    box-shadow: var(--shadow-gold);
+  }
+  .quiz-stats {
+    background: var(--gold-pale);
+    border: var(--border-gold);
+    border-radius: var(--radius-sm);
+    padding: 12px 18px;
+    display: flex; gap: 24px; flex-wrap: wrap;
+    margin-bottom: 20px;
+    font-size: 0.85rem;
+  }
+  .quiz-stat { display: flex; align-items: center; gap: 6px; font-weight: 700; }
+  .quiz-stat span { color: var(--gold-dark); font-size: 1.1rem; font-weight: 900; }
+
+  .q-card {
+    background: white;
+    border: var(--border-gold);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow-card);
+    transition: all 0.2s;
+  }
+  .q-card:hover { box-shadow: var(--shadow-gold); }
+  .q-header {
+    display: flex; gap: 12px; align-items: flex-start;
+    margin-bottom: 14px;
+  }
+  .q-num {
+    background: var(--gold);
+    color: var(--text-dark); font-weight: 900; font-size: 0.8rem;
+    min-width: 34px; height: 34px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 0 10px rgba(255,200,0,0.4);
+  }
+  .q-type-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 0.72rem; font-weight: 700;
+    margin-bottom: 5px;
+  }
+  .q-type-badge.tf { background: #E8F5E9; color: #2E7D32; border: 1.5px solid #81C784; }
+  .q-type-badge.mc { background: #E3F2FD; color: #1565C0; border: 1.5px solid #64B5F6; }
+  .q-text {
+    font-size: 0.9rem; font-weight: 700;
+    color: var(--text-dark); line-height: 1.7;
+  }
+  .q-options { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+  .q-option {
+    padding: 9px 14px;
+    border: 1.5px solid #E0E0E0;
+    border-radius: var(--radius-sm);
+    font-size: 0.85rem; font-weight: 600;
+    color: var(--text-dark);
+    background: #FAFAFA;
+  }
+  .reveal-btn {
+    background: linear-gradient(135deg, #B8860B, #FFD700);
+    color: white;
+    border: none;
+    border-radius: 30px;
+    padding: 10px 22px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.85rem; font-weight: 800;
+    cursor: pointer;
+    display: flex; align-items: center; gap: 8px;
+    margin-top: 14px;
+    box-shadow: 0 4px 14px rgba(180,130,0,0.3);
+    transition: all 0.2s;
+  }
+  .reveal-btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-gold); }
+  .answer-box {
+    display: none;
+    background: linear-gradient(135deg, #FFFDE7, #FFF8CC);
+    border: 2px solid var(--gold2);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    margin-top: 12px;
+    animation: slideDown 0.35s ease;
+  }
+  .answer-box.visible { display: block; }
+  @keyframes slideDown {
+    from { opacity:0; transform: translateY(-8px); }
+    to { opacity:1; transform: none; }
+  }
+  .answer-label {
+    font-size: 0.75rem; font-weight: 800;
+    color: var(--gold-dark); margin-bottom: 6px;
+    text-transform: uppercase; letter-spacing: 1px;
+  }
+  .answer-text {
+    font-size: 0.88rem; font-weight: 700;
+    color: var(--text-dark);
+  }
+  .answer-correct { color: #1B5E20; font-size: 1rem; }
+  .answer-explain {
+    font-size: 0.82rem; font-weight: 600; color: #555;
+    margin-top: 6px; line-height: 1.6;
+    border-top: 1px solid rgba(255,200,0,0.3); padding-top: 8px;
+  }
+
+  /* ===== GLOW DIVIDER ===== */
+  .gold-divider {
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--gold), var(--gold2), var(--gold), transparent);
+    border-radius: 2px;
+    margin: 24px 0;
+    box-shadow: 0 0 12px rgba(255,200,0,0.5);
+  }
+
+  /* ===== HIGHLIGHT BOX ===== */
+  .highlight-box {
+    background: linear-gradient(135deg, #FFF8E1, #FFFDE7);
+    border-right: 5px solid var(--gold);
+    border-radius: var(--radius-sm);
+    padding: 14px 18px;
+    margin: 14px 0;
+    font-size: 0.88rem; font-weight: 700;
+    color: var(--text-dark); line-height: 1.7;
+    box-shadow: -4px 0 20px rgba(255,200,0,0.15);
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 600px) {
+    .nav-tabs { padding: 12px 10px 8px; gap: 6px; }
+    .nav-tab { padding: 7px 12px; font-size: 0.75rem; }
+    .importance-grid { grid-template-columns: 1fr; }
+    .criteria-grid { grid-template-columns: repeat(2, 1fr); }
+    .traits-grid { grid-template-columns: repeat(2, 1fr); }
+    .hero { padding: 28px 14px 22px; }
+    .compare-table { font-size: 0.74rem; }
+    .compare-table tbody td { padding: 8px 10px; }
+  }
+
+  /* ===== SCROLL TO TOP ===== */
+  .scroll-top {
+    position: fixed; bottom: 24px; left: 24px;
+    background: var(--gold);
+    border: none; border-radius: 50%;
+    width: 48px; height: 48px;
+    font-size: 1.3rem;
+    cursor: pointer;
+    box-shadow: var(--shadow-gold);
+    z-index: 999;
+    transition: all 0.2s;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .scroll-top:hover { transform: scale(1.15); }
+
+  /* ===== PROGRESS BAR ===== */
+  .progress-bar-wrap {
+    background: rgba(255,200,0,0.15);
+    border-radius: 20px; height: 8px; overflow: hidden;
+    margin: 10px 0;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #B8860B, #FFD700);
+    border-radius: 20px;
+    box-shadow: 0 0 8px rgba(255,200,0,0.6);
+    transition: width 0.5s ease;
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-sparkles">
+    <div class="sparkle"></div><div class="sparkle"></div>
+    <div class="sparkle"></div><div class="sparkle"></div><div class="sparkle"></div>
+  </div>
+  <div class="hero-warning">⚠️ مادة الامتحان النهائي – الفصل الثالث بالكامل</div>
+  <div class="hero-title">⚠️ ورقة الإنقاذ الذهبية الشاملة<br>الفصل الثالث كاملاً في جيبك! 🏆</div>
+  <div class="hero-sub">التفكير النقدي: التعريف والخصائص</div>
+  <div class="hero-badge">⭐ 16 نقطة شرح موسوعي &nbsp;|&nbsp; 80 سؤال تفاعلي &nbsp;|&nbsp; 100% مادة الفصل</div>
+</div>
+
+<!-- NAV -->
+<div class="nav-tabs" id="navTabs">
+  <button class="nav-tab active" onclick="showSection('s1', this)">📌 أولاً: الأهمية</button>
+  <button class="nav-tab" onclick="showSection('s2', this)">🎯 ثانياً: الموضوعات</button>
+  <button class="nav-tab" onclick="showSection('s3', this)">⚙️ ثالثاً: المتطلبات</button>
+  <button class="nav-tab" onclick="showSection('s4', this)">📊 رابعاً: المقارنة</button>
+  <button class="nav-tab" onclick="showSection('s5', this)">🏆 بنك الأسئلة (80 سؤال)</button>
+</div>
+
+<div class="container">
+
+<!-- ========== SECTION 1: IMPORTANCE ========== -->
+<div class="section-panel active" id="s1">
+  <div class="section-header">
+    <h2>📌 أولاً: أهمية التفكير النقدي وتنمية مهاراته</h2>
+    <p>16 فائدة جوهرية + صور التطبيق في الحياة اليومية</p>
+  </div>
+
+  <div class="gold-card">
+    <div class="gold-card-title"><span class="icon">💡</span> الفوائد الـ 16 لتنمية مهارات التفكير النقدي</div>
+    <div class="importance-grid">
+      <div class="imp-item"><div class="imp-num">1</div><div class="imp-text">تقود المتعلم إلى <strong>الاستقلال في التفكير</strong> والتحرر من التبعية.</div></div>
+      <div class="imp-item"><div class="imp-num">2</div><div class="imp-text">تشجع <strong>روح التساؤل والبحث</strong> وعدم التسليم بالحقائق دون تحرٍّ كافٍ.</div></div>
+      <div class="imp-item"><div class="imp-num">3</div><div class="imp-text">تساعد المتعلم على <strong>تطبيق صور المعرفة المختلفة</strong> في حياته اليومية.</div></div>
+      <div class="imp-item"><div class="imp-num">4</div><div class="imp-text">تشعر المتعلم <strong>بمسؤوليته عن أفكاره وآرائه ومعتقداته</strong> وتنمية نقده لذاته.</div></div>
+      <div class="imp-item"><div class="imp-num">5</div><div class="imp-text">تجعل المتعلم قادراً على <strong>استخدام القواعد السليمة في إصدار الأحكام</strong>.</div></div>
+      <div class="imp-item"><div class="imp-num">6</div><div class="imp-text">تؤدي إلى <strong>فهم أعمق للمحتوى المعرفي</strong> لدى المتعلم.</div></div>
+      <div class="imp-item"><div class="imp-num">7</div><div class="imp-text">تشجع على ممارسة مهارات: <strong>حل المشكلات، التفكير الإبداعي، المقارنة الدقيقة، المناقشة، الأصالة</strong> في إنتاج الأفكار.</div></div>
+      <div class="imp-item"><div class="imp-num">8</div><div class="imp-text">تجعل المتعلم <strong>أكثر إيجابية وتفاعلاً ومشاركةً</strong> في عملية التعلم.</div></div>
+      <div class="imp-item"><div class="imp-num">9</div><div class="imp-text">تعزز قدرة المتعلم على <strong>تلمس الحلول لمشكلاته واتخاذ القرارات المناسبة</strong>.</div></div>
+      <div class="imp-item"><div class="imp-num">10</div><div class="imp-text">تساعد على <strong>اتخاذ القرارات السليمة</strong> من خلال القراءة الواعية للمواقف والأحداث.</div></div>
+      <div class="imp-item"><div class="imp-num">11</div><div class="imp-text">تزيد من <strong>ثقة المتعلم بنفسه وترفع من مستوى تقديره لذاته</strong>.</div></div>
+      <div class="imp-item"><div class="imp-num">12</div><div class="imp-text">تنمي قدرة المتعلم على <strong>التعلم الذاتي بالبحث والتقصي</strong> عبر المعرفة الواضحة.</div></div>
+      <div class="imp-item"><div class="imp-num">13</div><div class="imp-text">تتيح للمتعلم <strong>فرص النمو والتطور والإبداع</strong>.</div></div>
+      <div class="imp-item"><div class="imp-num">14</div><div class="imp-text">تجعل من <strong>الخبرات التعليمية ذات معنى</strong> وتعزز من سعي المتعلم لتطبيقها.</div></div>
+      <div class="imp-item"><div class="imp-num">15</div><div class="imp-text">يساعد على <strong>استيعاب وفهم المقررات الدراسية</strong> بالبحث عن الأسباب والنتائج والعلاقات بين الأجزاء.</div></div>
+      <div class="imp-item"><div class="imp-num">16</div><div class="imp-text">يتجلى استخدام التفكير النقدي بشكل متكرر في <strong>الحياة اليومية</strong> في مواقف متعددة.</div></div>
+    </div>
+  </div>
+
+  <div class="gold-divider"></div>
+
+  <div class="gold-card">
+    <div class="gold-card-title"><span class="icon">🌍</span> صور استخدام التفكير النقدي في الحياة اليومية</div>
+    <div class="importance-grid">
+      <div class="imp-item"><div class="imp-num">①</div><div class="imp-text"><strong>الاختيار بين وجهات النظر المختلفة</strong></div></div>
+      <div class="imp-item"><div class="imp-num">②</div><div class="imp-text"><strong>اتخاذ القرارات</strong></div></div>
+      <div class="imp-item"><div class="imp-num">③</div><div class="imp-text"><strong>إقناع الآخرين</strong> بمواقفنا وأفكارنا</div></div>
+      <div class="imp-item"><div class="imp-num">④</div><div class="imp-text"><strong>الحكم على الأفكار</strong> التي يعرضها علينا الآخرون</div></div>
+      <div class="imp-item"><div class="imp-num">⑤</div><div class="imp-text"><strong>حل المشكلات</strong></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== SECTION 2: TOPICS ========== -->
+<div class="section-panel" id="s2">
+  <div class="section-header">
+    <h2>🎯 ثانياً: الموضوعات التي تتطلب تفكيراً ناقداً</h2>
+    <p>ما يقبل التفكير النقدي وما لا يقبله</p>
+  </div>
+
+  <div class="gold-card">
+    <div class="gold-card-title"><span class="icon">✅</span> الموضوع الصالح للتفكير النقدي</div>
+    <div class="highlight-box">
+      الموضوع الذي يقبل التفكير النقدي يجب أن يكون من الموضوعات <strong>غير المُجمَع عليها</strong>، والقابلة <strong>للاختلاف في الرأي</strong> — أي الموضوعات الجدلية.
+    </div>
+  </div>
+
+  <div class="gold-card">
+    <div class="gold-card-title"><span class="icon">❌</span> موضوعات لا يناسبها التفكير النقدي</div>
+
+    <div class="accordion">
+      <div class="accordion-header" onclick="toggleAcc(this)">
+        أ. الحقائق العلمية <span class="chevron">▼</span>
+      </div>
+      <div class="accordion-body">
+        <p>لا مجال للتفكير النقدي مع الوقائع والحقائق العلمية. يمكن فقط <strong>التحليل النقدي</strong> للخطوات التي اتبعها البحث العلمي للوصول إلى هذه النتائج.</p>
+        <br>
+        <p><strong>مثال:</strong> غليان الماء عند 100 درجة مئوية، أو ضرورة الأوكسجين لبقاء الإنسان — هذه لا تستثير التفكير النقدي لأنها حقائق مثبتة.</p>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <div class="accordion-header" onclick="toggleAcc(this)">
+        ب. التفضيلات الشخصية <span class="chevron">▼</span>
+      </div>
+      <div class="accordion-body">
+        <p>قد يفضل الإنسان شيئاً معيناً يحبه ويختاره دون غيره — كتفضيل اللون الأزرق على سائر الألوان، أو تفضيل التفاح على البرتقال.</p>
+        <br>
+        <p><strong>هذا التفضيل الشخصي ليس محلاً لمحاولات الإقناع أو التقييم.</strong></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="gold-card">
+    <div class="gold-card-title"><span class="icon">📌</span> ملخص القاعدة</div>
+    <table class="gold-table">
+      <thead><tr><th>نوع الموضوع</th><th>هل يقبل التفكير النقدي؟</th><th>السبب</th></tr></thead>
+      <tbody>
+        <tr><td>الموضوعات الجدلية</td><td>✅ نعم</td><td>قابلة للاختلاف في الرأي وغير مجمع عليها</td></tr>
+        <tr><td>الحقائق العلمية</td><td>❌ لا</td><td>حقائق مثبتة لا تقبل الجدل (يمكن التحليل فقط)</td></tr>
+        <tr><td>التفضيلات الشخصية</td><td>❌ لا</td><td>اختيار ذاتي لا يخضع للإقناع أو التقييم</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ========== SECTION 3: REQUIREMENTS ========== -->
+<div class="section-panel" id="s3">
+  <div class="section-header">
+    <h2>⚙️ ثالثاً: متطلبات التفكير الناقد وزوايا النظر إليه</h2>
+    <p>المتطلبات + الزوايا الثلاث + معايير + خصال الشخصية + المراحل والخطوات</p>
+  </div>
+
+  <!-- متطلبات -->
+  <div class="gold-card">
+    <div class="gold-card-title"><span class="icon">🔩</span> متطلبات (مثيرات) التفكير النقدي</div>
+    <table class="gold-table">
+      <thead><tr><th>المتطلب</th><th>الشرح</th></tr></thead>
+      <tbody>
+        <tr><td>البنية المعرفية للفرد</td><td>معلومات الفرد عن الموضوع ومعتقداته وتوجهاته الفكرية. يُستثار التفكير النقدي عند وجود <strong>تعارض</strong> بين البنية المعرفية الداخلية والموضوع الذي يفكر فيه.</td></tr>
+        <tr><td>النظرة الشخصية للفرد</td><td>المعلومات الموجودة في البنية المعرفية تُفسَّر في ضوء <strong>خبرات الفرد الشخصية</strong> ومن وجهة نظره هو.</td></tr>
+        <tr><td>المثيرات الخارجية</td><td>الأحداث والمواقف والموضوعات الموجودة في نطاق <strong>البيئة التي يعيش فيها الفرد</strong>.</td></tr>
+        <tr><td>التناقض</td><td>شعور الفرد بوجود <strong>فجوة</strong> بين ما يعتقده وما يعرفه وبين ما يواجهه من موضوعات أو مشكلات يدفعه لحل هذا التناقض.</td></tr>
+        <tr><td>حل التناقض</td><td>الوصول إلى مرحلة <strong>التنفيذ</strong> لمهمة التفكير النقدي، أي إيجاد وسيلة أو حل منطقي لإزالة التناقض وإزاحة المعلومات.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="gold-divider"></div>
+
+  <!-- زوايا النظر -->
+  <div class="gold-card">
+    <div class="gold-card-title"><span class="icon">👁️</span> زوايا النظر إلى التفكير النقدي (ثلاث زوايا)</div>
+    <div class="importance-grid">
+      <div class="imp-item" style="background: linear-gradient(135deg,#E3F6FF,#CCEEFF);">
+        <div class="imp-num" style="background:#29B6F6; color:white;">1</div>
+        <div class="imp-text"><strong>الزاوية الأولى – الفكرة النقدية:</strong> البحث عن معايير الحكم على التفكير النقدي، ومتى يمكن وصف تفكير الفرد بأنه تفكير نقدي.</div>
+      </div>
+      <div class="imp-item" style="background: linear-gradient(135deg,#E6FFF5,#CCFFE8);">
+        <div class="imp-num" style="background:#26A69A; color:white;">2</div>
+        <div class="imp-text"><strong>الزاوية الثانية – الخصال الشخصية:</strong> تتعلق بخصال شخصية الفرد الذي يوصف بأنه مفكر نقدي.</div>
+      </div>
+      <div class="imp-item" style="background: linear-gradient(135deg,#FFF0F3,#FFE4EA);">
+        <div class="imp-num" style="background:#E91E63; color:white;">3</div>
+        <div class="imp-text"><strong>الزاوية الثالثة – مسار العملية:</strong> تتعلق بمسار عملية التفكير النقدي: مكوناتها ومراحلها وخطواتها.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="gold-divider"></div>
+
+  <!-- معايير التفكير النقدي -->
+  <div class="gold-card">
+    <div class="gold-card-title"><span class="icon">🏅</span> معايير التفكير النقدي (الزاوية الأولى)</div>
+    <div class="criteria-grid">
+      <div class="criteria-badge"><div class="icon">💬</div><div class="ar">الوضوح</div><div class="en">Clarity</div></div>
+      <div class="criteria-badge"><div class="icon">✔️</div><div class="ar">الصحة / الصواب</div><div class="en">Accuracy</div></div>
+      <div class="criteria-badge"><div class="icon">🎯</div><div class="ar">الدقة</div><div class="en">Precision</div></div>
+      <div class="criteria-badge"><div class="icon">🔗</div><div class="ar">الربط بالموضوع</div><div class="en">Relevance</div></div>
+      <div class="criteria-badge"><div class="icon">🌊</div><div class="ar">العمق</div><div class="en">Depth</div></div>
+      <div class="criteria-badge"><div class="icon">🌐</div><div class="ar">اتساع الأفق</div><div class="en">Breadth</div></div>
+      <div class="criteria-badge"><div class="icon">🧠</div><div class="ar">المنطق</div><div class="en">Logic</div></div>
+    </div>
+  </div>
+
+  <div class="gold-divider"></div>
+
+  <!-- خصال الشخصية النقدية -->
+  <div class="gold-card">
+    <div class="gold-card-title"><span class="icon">🧬</span> خصال الشخصية النقدية (الزاوية الثانية)</div>
+    <div class="traits-grid">
+      <div class="trait-chip">التأني</div>
+      <div class="trait-chip">الميل للبحث عن الأسباب</div>
+      <div class="trait-chip">البُعد عن التعصب وتقبل النقد</div>
+      <div class="trait-chip">التأمل</div>
+      <div class="trait-chip">القدرة على استخدام اللغة</div>
+      <div class="trait-chip">حب الاستطلاع</div>
+      <div class="trait-chip">الموضوعية</div>
+      <div class="trait-chip">التنظيم</div>
+      <div class="trait-chip">الوضوح</div>
+      <div class="trait-chip">دقة التوقعات</div>
+      <div class="trait-chip">مراجعة الأفكار والقرارات باستمرار</div>
+      <div class="trait-chip">الحساسية للمشكلات</div>
+      <div class="trait-chip">القدرة على اتخاذ القرار</div>
+      <div class="trait-chip">الاعتدال والتوازن</div>
+      <div class="trait-chip">الاستقلالية</div>
+      <div class="trait-chip">دقة الملاحظة</div>
+      <div class="trait-chip">الخيال الواسع</div>
+      <div class="trait-chip">الثقة بالنفس</div>
+      <div class="trait-chip">المرونة</div>
+      <div class="trait-chip">المثابرة وبذل الجهد</div>
+    </div>
+  </div>
+
+  <div class="gold-divider"></div>
+
+  <!-- مراحل التفكير النقدي -->
+  <div class="gold-card">
+    <div class="gold-card-title"><span class="icon">🔄</span> مراحل وخطوات التفكير النقدي (الزاوية الثالثة)</div>
+
+    <div class="accordion">
+      <div class="accordion-header" onclick="toggleAcc(this)">
+        المسار الأول: في ضوء خطوات المنهج العلمي <span class="chevron">▼</span>
+      </div>
+      <div class="accordion-body">
+        <div class="steps-flow">
+          <div class="step-item">
+            <div class="step-num">1</div>
+            <div class="step-content">
+              <div class="step-title">الأسئلة</div>
+              <div class="step-desc">طرح تساؤلات حول الظاهرة أو المشكلة المراد دراستها.</div>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">2</div>
+            <div class="step-content">
+              <div class="step-title">وضع فرضية</div>
+              <div class="step-desc">صياغة إجابة مؤقتة محتملة للأسئلة المطروحة.</div>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">3</div>
+            <div class="step-content">
+              <div class="step-title">البحث وجمع المعلومات</div>
+              <div class="step-desc">جمع البيانات والشواهد الداعمة أو النافية للفرضية.</div>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">4</div>
+            <div class="step-content">
+              <div class="step-title">التحليل واختبار الفرضية</div>
+              <div class="step-desc">تحليل المعلومات المجمعة واختبار مدى صحة الفرضية.</div>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">5</div>
+            <div class="step-content">
+              <div class="step-title">الخروج باستنتاج</div>
+              <div class="step-desc">التوصل إلى نتيجة منطقية وموثوقة بناءً على ما سبق.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <div class="accordion-header" onclick="toggleAcc(this)">
+        المسار الثاني: في ضوء مراحل حل المشكلة <span class="chevron">▼</span>
+      </div>
+      <div class="accordion-body">
+        <div class="steps-flow">
+          <div class="step-item">
+            <div class="step-num">1</div>
+            <div class="step-content">
+              <div class="step-title">جمع المعلومات والبيانات</div>
+              <div class="step-desc">جمع المعلومات والبيانات حول المشكلة أو القضية من أجل تكوين صورة كاملة لها.</div>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">2</div>
+            <div class="step-content">
+              <div class="step-title">تحليل ونقد الآراء</div>
+              <div class="step-desc">تحليل ونقد الآراء المتصلة بالمشكلة بموضوعية تامة لتحديد مدى صحتها وارتباطها الوثيق بالمشكلة.</div>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">3</div>
+            <div class="step-content">
+              <div class="step-title">البرهنة على الحكم</div>
+              <div class="step-desc">البرهنة على صحة الحكم الذي تمت الموافقة عليه.</div>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">4</div>
+            <div class="step-content">
+              <div class="step-title">جمع المزيد من المعلومات</div>
+              <div class="step-desc">جمع المزيد من المعلومات والبيانات الضرورية لدعم الاستنتاج.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== SECTION 4: COMPARISON ========== -->
+<div class="section-panel" id="s4">
+  <div class="section-header">
+    <h2>📊 رابعاً: مقارنة التفكير النقدي بالتفكير غير النقدي</h2>
+    <p>جدول مقارنة شامل بين النوعين عبر 6 أبعاد</p>
+  </div>
+
+  <div class="gold-card">
+    <div class="gold-card-title"><span class="icon">⚡</span> النتائج العامة</div>
+    <div class="importance-grid">
+      <div class="imp-item" style="background:linear-gradient(135deg,#E8F5E9,#F1F8E9); border-color:#81C784;">
+        <div class="imp-num" style="background:#4CAF50; color:white;">✓</div>
+        <div class="imp-text"><strong>التفكير النقدي:</strong> ينتج <strong>معرفة موثوقاً بها</strong></div>
+      </div>
+      <div class="imp-item" style="background:linear-gradient(135deg,#FFEBEE,#FFF8F8); border-color:#EF9A9A;">
+        <div class="imp-num" style="background:#EF5350; color:white;">✗</div>
+        <div class="imp-text"><strong>التفكير غير النقدي:</strong> ينتج <strong>معرفة غير موثوق بها أو اعتقاداً غير مبرر</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="gold-card">
+    <div class="gold-card-title"><span class="icon">📋</span> جدول المقارنة التفصيلي</div>
+    <div style="overflow-x:auto;">
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th style="min-width:110px;">البُعد</th>
+          <th style="min-width:180px;">✅ التفكير النقدي</th>
+          <th style="min-width:180px;">❌ التفكير غير النقدي</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="label-cell">المنطق</td>
+          <td><strong>التفكير المنطقي:</strong> يعتمد على الصور الصحيحة للتفكير الاستدلالي بطريقة دقيقة، المقدمات موثوقة والنتائج لازمة منطقياً.</td>
+          <td><strong>التفكير غير المنطقي:</strong> تفكير ملتاط، حجج خادعة، مُماثَلات كاذبة، مقدمات غير ملائمة وغير موثوق بها.</td>
+        </tr>
+        <tr>
+          <td class="label-cell">الخبرة</td>
+          <td><strong>التفكير التجريبي:</strong> يقوم على الخبرة الحسية الموضوعية (الدليل التجريبي) القابل للتكرار والاختبار.</td>
+          <td><strong>التفكير الحدسي:</strong> يعتقد بسمو قوى العقل وأن معرفة الواقع تُكتسب عن طريق الخبرة الذاتية أو الحدس وحده.</td>
+        </tr>
+        <tr>
+          <td class="label-cell">الشك</td>
+          <td><strong>التفكير الشكّي:</strong> تساؤل نقدي دائم عما يمكن الوثوق به، ويتطلب أسساً ملائمة.</td>
+          <td><strong>التفكير السلطوي:</strong> اعتقاد غير نقدي لنظرية أو سلطة خاصة دون أسس مناسبة، والتسليم بالدعاوى بلا نقاش.</td>
+        </tr>
+        <tr>
+          <td class="label-cell">التأمل</td>
+          <td><strong>التفكير التأملي:</strong> الرغبة في التعليق المؤقت للاعتقاد، والتأمل في كفاية المقدمات وما يترتب على الاعتقادات من أفعال.</td>
+          <td><strong>التفكير المتزمت:</strong> عدم الرغبة في التأمل، وعدم النظر في كفاية مقدمات الاعتقاد، أو تجاهل النتائج المترتبة.</td>
+        </tr>
+        <tr>
+          <td class="label-cell">الإبداع</td>
+          <td><strong>التفكير الإبداعي:</strong> البحث عن وقائع جديدة وقدرة على التفكير بطرائق جديدة خلاقة.</td>
+          <td><strong>التفكير المغلق:</strong> عدم الرغبة في قبول وقائع وأفكار جديدة، يعوّل على الطرائق القديمة والتقليدية.</td>
+        </tr>
+        <tr>
+          <td class="label-cell">الأساس</td>
+          <td><strong>التفكير المعقول:</strong> الاعتماد على العقل في البحث واكتشاف المعرفة الموثوق بها. العواطف ليست دليلاً والمشاعر ليست وقائع.</td>
+          <td><strong>التفكير العاطفي:</strong> الاعتماد على العاطفة والشعور في البحث واكتشاف الحقيقة، ولا يثق في العقل.</td>
+        </tr>
+        <tr>
+          <td class="label-cell">الوصف</td>
+          <td><strong>تفكير كمّي:</strong> يصف الطبيعة والواقع في حدود كمية (لغة رياضية).</td>
+          <td><strong>التفكير الكيفي:</strong> يصف الطبيعة والواقع في حدود كيفية أي ألفاظ عامة غامضة وغير دقيقة.</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</div>
+
+<!-- ========== SECTION 5: QUIZ ========== -->
+<div class="section-panel" id="s5">
+  <div class="section-header">
+    <h2>🏆 بنك الأسئلة الذهبي الشامل</h2>
+    <p>80 سؤالاً أكاديمياً تفاعلياً – 50 صح/خطأ + 30 اختيار من متعدد</p>
+  </div>
+
+  <div class="quiz-stats">
+    <div class="quiz-stat">📝 إجمالي الأسئلة: <span>80</span></div>
+    <div class="quiz-stat">✅ صح/خطأ: <span>50</span></div>
+    <div class="quiz-stat">🔵 اختيار متعدد: <span>30</span></div>
+    <div class="quiz-stat" id="revealedStat">🔑 مكشوفة: <span id="revealedCount">0</span></div>
+  </div>
+
+  <div class="progress-bar-wrap">
+    <div class="progress-bar-fill" id="progressBar" style="width:0%"></div>
+  </div>
+
+  <div class="quiz-controls">
+    <button class="quiz-filter-btn active" onclick="filterQuiz('all', this)">الكل (80)</button>
+    <button class="quiz-filter-btn" onclick="filterQuiz('tf', this)">صح/خطأ (50)</button>
+    <button class="quiz-filter-btn" onclick="filterQuiz('mc', this)">اختيار متعدد (30)</button>
+    <button class="quiz-filter-btn" onclick="revealAll()">🔑 كشف الكل</button>
+    <button class="quiz-filter-btn" onclick="hideAll()">🔒 إخفاء الكل</button>
+  </div>
+
+  <div id="quizContainer"></div>
+</div>
+
+</div><!-- /container -->
+
+<button class="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">⬆</button>
+
+<script>
+// ======= NAV =======
+function showSection(id, btn) {
+  document.querySelectorAll('.section-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ======= ACCORDION =======
+function toggleAcc(header) {
+  const body = header.nextElementSibling;
+  header.classList.toggle('open');
+  body.classList.toggle('open');
+}
+
+// ======= QUIZ DATA =======
+let revealedCount = 0;
+const questions = [
+  // ===== TRUE / FALSE (50) =====
+  { id:1, type:'tf', text:'التفكير النقدي يقود المتعلم إلى الاستقلال في التفكير والتحرر من التبعية.', answer:'صح ✅', explain:'هذه هي الفائدة الأولى من فوائد تنمية مهارات التفكير النقدي.' },
+  { id:2, type:'tf', text:'تنمية مهارات التفكير النقدي تُعلّم المتعلم قبول الحقائق دون تساؤل أو بحث.', answer:'خطأ ❌', explain:'بالعكس، تُشجع روح التساؤل والبحث وعدم التسليم بالحقائق دون تحرٍّ كافٍ.' },
+  { id:3, type:'tf', text:'التفكير النقدي يساعد المتعلم على تطبيق صور المعرفة المختلفة في حياته اليومية.', answer:'صح ✅', explain:'هذه الفائدة الثالثة.' },
+  { id:4, type:'tf', text:'التفكير النقدي لا يُفيد في تنمية الإحساس بالمسؤولية عن الأفكار والآراء.', answer:'خطأ ❌', explain:'بل يُشعر المتعلم بمسؤوليته عن أفكاره وآرائه ومعتقداته وتنمية نقده لذاته.' },
+  { id:5, type:'tf', text:'من فوائد التفكير النقدي تجعل المتعلم قادراً على استخدام القواعد السليمة في إصدار الأحكام.', answer:'صح ✅', explain:'هذه الفائدة الخامسة.' },
+  { id:6, type:'tf', text:'تنمية مهارات التفكير النقدي تؤدي إلى فهم أسطحي وسريع للمحتوى المعرفي.', answer:'خطأ ❌', explain:'تؤدي إلى فهم أعمق للمحتوى المعرفي.' },
+  { id:7, type:'tf', text:'التفكير النقدي يشجع المتعلم على مهارات مثل حل المشكلات والتفكير الإبداعي.', answer:'صح ✅', explain:'الفائدة السابعة تشمل ذلك.' },
+  { id:8, type:'tf', text:'التفكير النقدي يجعل المتعلم أقل إيجابية في عملية التعلم.', answer:'خطأ ❌', explain:'بل يجعله أكثر إيجابية وتفاعلاً ومشاركة.' },
+  { id:9, type:'tf', text:'اتخاذ القرارات يُعدّ من صور استخدام التفكير النقدي في الحياة اليومية.', answer:'صح ✅', explain:'من ضمن صور التطبيق اليومي الخمسة.' },
+  { id:10, type:'tf', text:'إقناع الآخرين بمواقفنا وأفكارنا لا يدخل ضمن صور التفكير النقدي اليومية.', answer:'خطأ ❌', explain:'هو ضمن الصور الخمس لاستخدام التفكير النقدي في الحياة اليومية.' },
+  { id:11, type:'tf', text:'الموضوع الصالح للتفكير النقدي يجب أن يكون غير مُجمَع عليه وقابلاً للاختلاف في الرأي.', answer:'صح ✅', explain:'هذا هو الشرط الأساسي للموضوع الذي يقبل التفكير النقدي.' },
+  { id:12, type:'tf', text:'الحقائق العلمية موضوع مناسب لتطبيق التفكير النقدي بشكل كامل.', answer:'خطأ ❌', explain:'لا مجال للتفكير النقدي مع الوقائع والحقائق العلمية، يمكن التحليل النقدي للخطوات فقط.' },
+  { id:13, type:'tf', text:'يمكن مناقشة الخطوات التي اتبعها البحث العلمي للوصول إلى نتائجه من خلال التحليل النقدي.', answer:'صح ✅', explain:'هذا ما يُسمى بالتحليل النقدي للحقائق العلمية.' },
+  { id:14, type:'tf', text:'التفضيلات الشخصية كتفضيل لون على آخر هي محل مناسب للتفكير النقدي والإقناع.', answer:'خطأ ❌', explain:'التفضيل الشخصي ليس محلاً لمحاولات الإقناع أو التقييم.' },
+  { id:15, type:'tf', text:'غليان الماء عند 100 درجة مئوية مثال على موضوع لا يستثير التفكير النقدي.', answer:'صح ✅', explain:'إنها حقيقة علمية ثابتة لا تقبل الجدل.' },
+  { id:16, type:'tf', text:'البنية المعرفية للفرد من متطلبات التفكير النقدي وتشمل معلوماته ومعتقداته وتوجهاته الفكرية.', answer:'صح ✅', explain:'هذا أول متطلبات التفكير النقدي.' },
+  { id:17, type:'tf', text:'المثيرات الخارجية لا تؤثر في استثارة التفكير النقدي عند الفرد.', answer:'خطأ ❌', explain:'المثيرات الخارجية كالأحداث والمواقف تُعدّ من متطلبات التفكير النقدي.' },
+  { id:18, type:'tf', text:'يُستثار التفكير النقدي عند وجود تعارض بين البنية المعرفية للفرد والموضوع الذي يفكر فيه.', answer:'صح ✅', explain:'التناقض والشعور بالفجوة هو ما يُشعل التفكير النقدي.' },
+  { id:19, type:'tf', text:'حل التناقض يمثل الوصول إلى مرحلة التنفيذ لمهمة التفكير النقدي.', answer:'صح ✅', explain:'هو إيجاد وسيلة أو حل منطقي لإزالة التناقض.' },
+  { id:20, type:'tf', text:'الزاوية الأولى للنظر إلى التفكير النقدي تتعلق بخصال شخصية الفرد.', answer:'خطأ ❌', explain:'الزاوية الأولى تتعلق بالفكرة النقدية نفسها، والثانية تتعلق بالخصال الشخصية.' },
+  { id:21, type:'tf', text:'معايير التفكير النقدي تشمل: الوضوح، الدقة، العمق، اتساع الأفق، والمنطق.', answer:'صح ✅', explain:'هذه المعايير السبعة: الوضوح، الصحة، الدقة، الربط، العمق، اتساع الأفق، المنطق.' },
+  { id:22, type:'tf', text:'الدقة (Precision) ليست من معايير التفكير النقدي.', answer:'خطأ ❌', explain:'الدقة هي المعيار الثالث من معايير التفكير النقدي.' },
+  { id:23, type:'tf', text:'الموضوعية من خصال الشخصية النقدية.', answer:'صح ✅', explain:'ضمن قائمة خصال الشخصية النقدية.' },
+  { id:24, type:'tf', text:'التعصب وعدم تقبّل النقد من صفات المفكر الناقد.', answer:'خطأ ❌', explain:'العكس، البُعد عن التعصب وتقبّل النقد من خصال الشخصية النقدية.' },
+  { id:25, type:'tf', text:'دقة الملاحظة والخيال الواسع من خصال الشخصية النقدية.', answer:'صح ✅', explain:'هما ضمن خصال الشخصية النقدية.' },
+  { id:26, type:'tf', text:'أولى مراحل التفكير النقدي وفق المنهج العلمي هي وضع الفرضية.', answer:'خطأ ❌', explain:'أول المراحل هي طرح الأسئلة، ثم وضع الفرضية.' },
+  { id:27, type:'tf', text:'تحليل واختبار الفرضية يأتي قبل البحث وجمع المعلومات في مراحل التفكير النقدي وفق المنهج العلمي.', answer:'خطأ ❌', explain:'الترتيب: أسئلة ← فرضية ← بحث وجمع معلومات ← تحليل واختبار ← استنتاج.' },
+  { id:28, type:'tf', text:'الخروج باستنتاج هو آخر مرحلة في التفكير النقدي وفق خطوات المنهج العلمي.', answer:'صح ✅', explain:'هي الخطوة الخامسة والأخيرة.' },
+  { id:29, type:'tf', text:'في خطوات حل المشكلة، يأتي تحليل الآراء ونقدها قبل جمع المعلومات.', answer:'خطأ ❌', explain:'يأتي أولاً جمع المعلومات، ثم تحليل ونقد الآراء.' },
+  { id:30, type:'tf', text:'التفكير النقدي ينتج معرفة موثوقاً بها.', answer:'صح ✅', explain:'بينما التفكير غير النقدي ينتج معرفة غير موثوق بها أو اعتقاداً غير مبرر.' },
+  { id:31, type:'tf', text:'التفكير المنطقي يتميز بالاعتماد على مقدمات غير موثوق بها.', answer:'خطأ ❌', explain:'التفكير المنطقي يتميز بمقدمات موثوقة ونتائج لازمة منطقياً، أما الوصف المذكور فينطبق على التفكير غير المنطقي.' },
+  { id:32, type:'tf', text:'التفكير التجريبي يقوم على الخبرة الحسية الموضوعية القابلة للتكرار.', answer:'صح ✅', explain:'هذا تعريف التفكير التجريبي ضمن مكونات التفكير النقدي.' },
+  { id:33, type:'tf', text:'التفكير الحدسي يُعدّ من مكونات التفكير النقدي.', answer:'خطأ ❌', explain:'التفكير الحدسي من مكونات التفكير غير النقدي.' },
+  { id:34, type:'tf', text:'التفكير الشكّي يتساءل نقدياً دائماً عمّا يمكن الوثوق به.', answer:'صح ✅', explain:'هو مكوّن التفكير النقدي في بُعد الشك.' },
+  { id:35, type:'tf', text:'التفكير السلطوي يتسم بالتساؤل النقدي الدائم وعدم التسليم بالمعلومات دون أسس.', answer:'خطأ ❌', explain:'التفكير السلطوي يتسم بالتسليم للسلطة دون أسس مناسبة، وهو من مكونات التفكير غير النقدي.' },
+  { id:36, type:'tf', text:'التفكير التأملي يتميز بالرغبة في التعليق المؤقت للاعتقاد ومراجعة المقدمات.', answer:'صح ✅', explain:'هو مكوّن التفكير النقدي في بُعد التأمل.' },
+  { id:37, type:'tf', text:'التفكير المتزمت يرفض التأمل ويتجاهل كفاية مقدمات الاعتقاد.', answer:'صح ✅', explain:'هو مقابل التفكير التأملي في خانة التفكير غير النقدي.' },
+  { id:38, type:'tf', text:'التفكير الإبداعي يُعدّ من مكونات التفكير النقدي.', answer:'صح ✅', explain:'يتميز بالبحث عن وقائع جديدة والقدرة على التفكير بطرائق جديدة خلاقة.' },
+  { id:39, type:'tf', text:'التفكير المغلق يرحّب بالأفكار الجديدة ويستخدمها بطرائق خلاقة.', answer:'خطأ ❌', explain:'التفكير المغلق يرفض الأفكار الجديدة ويعتمد الطرائق القديمة التقليدية.' },
+  { id:40, type:'tf', text:'التفكير المعقول يعتمد على العقل في البحث، والعواطف ليست دليلاً.', answer:'صح ✅', explain:'هذا تعريف التفكير المعقول ضمن مكونات التفكير النقدي.' },
+  { id:41, type:'tf', text:'التفكير العاطفي يعتمد على العقل لاكتشاف المعرفة الموثوق بها.', answer:'خطأ ❌', explain:'التفكير العاطفي يعتمد على العاطفة والشعور ولا يثق في العقل.' },
+  { id:42, type:'tf', text:'تفكير الكمّي يصف الطبيعة والواقع في حدود لغة رياضية.', answer:'صح ✅', explain:'مقابله التفكير الكيفي الذي يستخدم ألفاظاً عامة غامضة.' },
+  { id:43, type:'tf', text:'التفكير الكيفي يصف الواقع بألفاظ عامة غامضة وغير دقيقة.', answer:'صح ✅', explain:'هذا تعريف التفكير الكيفي ضمن مكونات التفكير غير النقدي.' },
+  { id:44, type:'tf', text:'من خصال المفكر الناقد: المثابرة وبذل الجهد والمرونة والثقة بالنفس.', answer:'صح ✅', explain:'كلها من خصال الشخصية النقدية.' },
+  { id:45, type:'tf', text:'الزاوية الثالثة للنظر إلى التفكير النقدي تتعلق بمعايير الحكم على التفكير النقدي.', answer:'خطأ ❌', explain:'الزاوية الثالثة تتعلق بمسار عملية التفكير النقدي (مكوناتها ومراحلها). الزاوية الأولى هي التي تتعلق بمعايير الحكم.' },
+  { id:46, type:'tf', text:'النظرة الشخصية للفرد كمتطلب للتفكير النقدي تعني تفسير المعلومات في ضوء خبرات الفرد الشخصية.', answer:'صح ✅', explain:'هذا هو المقصود بالنظرة الشخصية ضمن متطلبات التفكير النقدي.' },
+  { id:47, type:'tf', text:'تنمية التفكير النقدي تزيد من اعتماد المتعلم على المعلم وتقليل التعلم الذاتي.', answer:'خطأ ❌', explain:'تنمي قدرة المتعلم على التعلم الذاتي بالبحث والتقصي.' },
+  { id:48, type:'tf', text:'من صور استخدام التفكير النقدي في الحياة اليومية: الاختيار بين وجهات النظر المختلفة.', answer:'صح ✅', explain:'هي أولى الصور الخمس للتطبيق اليومي.' },
+  { id:49, type:'tf', text:'حل المشكلات من صور استخدام التفكير النقدي في الحياة اليومية.', answer:'صح ✅', explain:'هي الصورة الخامسة من صور التطبيق اليومي.' },
+  { id:50, type:'tf', text:'البرهنة على صحة الحكم تأتي بعد تحليل ونقد الآراء في خطوات حل المشكلة.', answer:'صح ✅', explain:'الترتيب: جمع معلومات ← تحليل ونقد الآراء ← البرهنة ← جمع المزيد.' },
+
+  // ===== MULTIPLE CHOICE (30) =====
+  { id:51, type:'mc', text:'كم عدد الفوائد الأساسية لتنمية مهارات التفكير النقدي الواردة في الفصل الثالث؟', options:['أ. 10 فوائد','ب. 12 فائدة','ج. 14 فائدة','د. 16 فائدة'], answer:'د. 16 فائدة', explain:'الفصل يذكر 16 فائدة مرتبة من الفائدة الأولى حتى السادسة عشرة.' },
+  { id:52, type:'mc', text:'ما الذي يُستثار عند وجود تعارض بين البنية المعرفية للفرد وما يواجهه من موضوعات؟', options:['أ. التفكير العاطفي','ب. التفكير النقدي','ج. التفكير الحدسي','د. التفكير السلطوي'], answer:'ب. التفكير النقدي', explain:'يُستثار التفكير النقدي عند الشعور بالتناقض بين البنية المعرفية الداخلية والموضوع الخارجي.' },
+  { id:53, type:'mc', text:'أيٌّ من التالي من معايير التفكير النقدي؟', options:['أ. التعصب','ب. السلطوية','ج. الدقة (Precision)','د. الحدس'], answer:'ج. الدقة (Precision)', explain:'معايير التفكير النقدي السبعة تشمل: الوضوح، الصحة، الدقة، الربط، العمق، اتساع الأفق، المنطق.' },
+  { id:54, type:'mc', text:'ما نقيض التفكير التأملي ضمن مكونات التفكير غير النقدي؟', options:['أ. التفكير الحدسي','ب. التفكير السلطوي','ج. التفكير المتزمت','د. التفكير الكيفي'], answer:'ج. التفكير المتزمت', explain:'التفكير المتزمت هو النقيض المقابل للتفكير التأملي في جانب التفكير غير النقدي.' },
+  { id:55, type:'mc', text:'ما عدد زوايا النظر إلى التفكير النقدي كما وردت في الفصل؟', options:['أ. زاويتان','ب. ثلاث زوايا','ج. أربع زوايا','د. خمس زوايا'], answer:'ب. ثلاث زوايا', explain:'الزوايا الثلاث: الفكرة النقدية، الخصال الشخصية، مسار العملية.' },
+  { id:56, type:'mc', text:'أيٌّ من التالي ليس موضوعاً مناسباً للتفكير النقدي؟', options:['أ. مقارنة نظامين سياسيين','ب. مناقشة قضية اجتماعية','ج. تفضيل اللون الأزرق على الأحمر','د. تحليل أسباب ظاهرة اجتماعية'], answer:'ج. تفضيل اللون الأزرق على الأحمر', explain:'التفضيلات الشخصية ليست محلاً لمحاولات الإقناع أو التقييم.' },
+  { id:57, type:'mc', text:'ما الوصف الصحيح للتفكير المنطقي ضمن مكونات التفكير النقدي؟', options:['أ. تفكير ملتاط مع حجج خادعة','ب. يعتمد مقدمات موثوقة ونتائج لازمة منطقياً','ج. يعتمد على الخبرة الذاتية والحدس','د. يعتمد على العاطفة في اكتشاف الحقيقة'], answer:'ب. يعتمد مقدمات موثوقة ونتائج لازمة منطقياً', explain:'هذا تعريف التفكير المنطقي ضمن مكونات التفكير النقدي.' },
+  { id:58, type:'mc', text:'أي من هذه الخصال لا ينتمي إلى خصال الشخصية النقدية؟', options:['أ. التأني','ب. حب الاستطلاع','ج. التعصب وعدم تقبل النقد','د. دقة الملاحظة'], answer:'ج. التعصب وعدم تقبل النقد', explain:'بل من خصال الشخصية النقدية: البُعد عن التعصب وتقبّل النقد.' },
+  { id:59, type:'mc', text:'ما نتيجة التفكير غير النقدي وفق الفصل الثالث؟', options:['أ. معرفة موثوق بها','ب. معرفة غير موثوق بها أو اعتقاد غير مبرر','ج. قرارات صائبة وسليمة','د. فهم عميق للمحتوى'], answer:'ب. معرفة غير موثوق بها أو اعتقاد غير مبرر', explain:'بينما نتيجة التفكير النقدي هي معرفة موثوق بها.' },
+  { id:60, type:'mc', text:'ما الخطوة الأولى في مراحل التفكير النقدي وفق المنهج العلمي؟', options:['أ. وضع الفرضية','ب. جمع المعلومات','ج. طرح الأسئلة','د. الخروج باستنتاج'], answer:'ج. طرح الأسئلة', explain:'الخطوات بالترتيب: أسئلة ← فرضية ← بحث وجمع ← تحليل واختبار ← استنتاج.' },
+  { id:61, type:'mc', text:'أيٌّ مما يلي من صور استخدام التفكير النقدي في الحياة اليومية؟', options:['أ. تجاهل آراء الآخرين','ب. الحكم على الأفكار التي يعرضها الآخرون','ج. الاعتماد على العاطفة في القرارات','د. التسليم بالحقائق دون بحث'], answer:'ب. الحكم على الأفكار التي يعرضها الآخرون', explain:'هي إحدى الصور الخمس للتطبيق اليومي للتفكير النقدي.' },
+  { id:62, type:'mc', text:'ما المعيار المقصود بـ Relevance في معايير التفكير النقدي؟', options:['أ. الوضوح','ب. الدقة','ج. الربط بالموضوع','د. اتساع الأفق'], answer:'ج. الربط بالموضوع', explain:'Relevance تعني مدى ارتباط الأفكار والأدلة بالموضوع المطروح.' },
+  { id:63, type:'mc', text:'أيٌّ من التالي يُعدّ متطلباً للتفكير النقدي؟', options:['أ. التسليم بالسلطة','ب. التعارض والتناقض','ج. الاعتماد على الحدس','د. العاطفة في إصدار الأحكام'], answer:'ب. التعارض والتناقض', explain:'الشعور بالتناقض والفجوة بين ما يعرفه الفرد وما يواجهه هو من متطلبات التفكير النقدي.' },
+  { id:64, type:'mc', text:'كم عدد الصور التي يُستخدم فيها التفكير النقدي في الحياة اليومية وفق الفصل؟', options:['أ. ثلاث صور','ب. أربع صور','ج. خمس صور','د. ست صور'], answer:'ج. خمس صور', explain:'الصور الخمس: الاختيار، القرارات، الإقناع، الحكم على الأفكار، حل المشكلات.' },
+  { id:65, type:'mc', text:'التفكير الكمّي في سياق التفكير النقدي يعني:', options:['أ. وصف الواقع بألفاظ عامة غامضة','ب. وصف الطبيعة والواقع في حدود لغة رياضية','ج. الاعتماد على الحدس في الوصف','د. التسليم بالوقائع دون اختبار'], answer:'ب. وصف الطبيعة والواقع في حدود لغة رياضية', explain:'مقابله التفكير الكيفي الذي يستخدم ألفاظاً عامة وغير دقيقة.' },
+  { id:66, type:'mc', text:'أيٌّ من التالي يُجسّد التفكير الإبداعي ضمن مكونات التفكير النقدي؟', options:['أ. رفض الأفكار الجديدة','ب. التسليم بالسلطة','ج. البحث عن وقائع جديدة والتفكير بطرائق خلاقة','د. الاعتماد على الطرائق التقليدية فقط'], answer:'ج. البحث عن وقائع جديدة والتفكير بطرائق خلاقة', explain:'هذا هو تعريف التفكير الإبداعي ضمن مكونات التفكير النقدي.' },
+  { id:67, type:'mc', text:'ما أول خطوة في خطوات حل المشكلة بالتفكير النقدي؟', options:['أ. البرهنة على الحكم','ب. تحليل الآراء ونقدها','ج. جمع المعلومات والبيانات حول المشكلة','د. جمع المزيد من المعلومات'], answer:'ج. جمع المعلومات والبيانات حول المشكلة', explain:'أول الخطوات الأربع في حل المشكلة هي جمع المعلومات والبيانات لتكوين صورة كاملة عن المشكلة.' },
+  { id:68, type:'mc', text:'أيٌّ من التالي يمثل الزاوية الثانية للنظر إلى التفكير النقدي؟', options:['أ. مسار عملية التفكير النقدي ومراحله','ب. معايير الحكم على التفكير النقدي','ج. خصال شخصية المفكر الناقد','د. الموضوعات القابلة للتفكير النقدي'], answer:'ج. خصال شخصية المفكر الناقد', explain:'الزاوية الثانية تتعلق بخصال الشخصية النقدية للفرد الذي يوصف بأنه مفكر نقدي.' },
+  { id:69, type:'mc', text:'ما الفرق بين التفكير التجريبي والتفكير الحدسي؟', options:['أ. لا فرق بينهما، كلاهما نقدي','ب. التجريبي يعتمد الخبرة الموضوعية القابلة للتكرار، والحدسي يعتمد الذاتية والحدس وحده','ج. الحدسي أكثر موضوعية من التجريبي','د. التجريبي من مكونات التفكير غير النقدي'], answer:'ب. التجريبي يعتمد الخبرة الموضوعية القابلة للتكرار، والحدسي يعتمد الذاتية والحدس وحده', explain:'التجريبي نقدي (موضوعي)، والحدسي غير نقدي (ذاتي).' },
+  { id:70, type:'mc', text:'أيٌّ من الفوائد التالية لتنمية التفكير النقدي تتعلق بالتعلم الذاتي؟', options:['أ. تجعل المتعلم أقل مشاركة في عملية التعلم','ب. تنمي قدرة المتعلم على التعلم الذاتي بالبحث والتقصي','ج. تجعل الخبرات التعليمية غير ذات معنى','د. تحدّ من فرص النمو والإبداع'], answer:'ب. تنمي قدرة المتعلم على التعلم الذاتي بالبحث والتقصي', explain:'هذه الفائدة الثانية عشرة.' },
+  { id:71, type:'mc', text:'التفكير السلطوي يتميز بـ:', options:['أ. التساؤل النقدي الدائم','ب. التأمل في كفاية المقدمات','ج. التسليم للسلطة بلا نقاش وبلا أسس مناسبة','د. الاعتماد على الدليل التجريبي'], answer:'ج. التسليم للسلطة بلا نقاش وبلا أسس مناسبة', explain:'هذا هو تعريف التفكير السلطوي ضمن مكونات التفكير غير النقدي.' },
+  { id:72, type:'mc', text:'ما الذي يُميز التفكير الشكّي ضمن مكونات التفكير النقدي؟', options:['أ. قبول كل الأفكار بلا تدقيق','ب. تساؤل نقدي دائم عمّا يمكن الوثوق به ويتطلب أسساً ملائمة','ج. الاعتماد الكامل على الحدس','د. عدم مراجعة الاعتقادات'], answer:'ب. تساؤل نقدي دائم عمّا يمكن الوثوق به ويتطلب أسساً ملائمة', explain:'هذا هو تعريف التفكير الشكّي الإيجابي ضمن مكونات التفكير النقدي.' },
+  { id:73, type:'mc', text:'أيٌّ من التالي يُعبّر عن فائدة التفكير النقدي في السياق الأكاديمي؟', options:['أ. إضعاف الربط بين أجزاء المادة','ب. يُعوّد المتعلم على البحث عن الأسباب والنتائج والعلاقات بين أجزاء الموضوع','ج. تقليل مشاركة المتعلم في الفصل','د. جعل الخبرات التعليمية مجردة وغير مفيدة'], answer:'ب. يُعوّد المتعلم على البحث عن الأسباب والنتائج والعلاقات بين أجزاء الموضوع', explain:'هذه الفائدة الخامسة عشرة، وهي تساعد على استيعاب وفهم المقررات الدراسية.' },
+  { id:74, type:'mc', text:'ما مكوّن التفكير النقدي الذي يُعنى بإمكانية التكرار والاختبار من قِبَل الآخرين؟', options:['أ. التفكير الشكّي','ب. التفكير التأملي','ج. التفكير التجريبي','د. التفكير المعقول'], answer:'ج. التفكير التجريبي', explain:'التفكير التجريبي قائم على الخبرة الحسية الموضوعية القابلة للتكرار والاختبار من الآخرين.' },
+  { id:75, type:'mc', text:'أيٌّ من التالي يُعدّ من المتطلبات الخمسة للتفكير النقدي؟', options:['أ. الاعتقاد الأعمى','ب. التسليم بالسلطة','ج. المثيرات الخارجية','د. الحدس الشخصي'], answer:'ج. المثيرات الخارجية', explain:'المتطلبات الخمسة: البنية المعرفية، النظرة الشخصية، المثيرات الخارجية، التناقض، حل التناقض.' },
+  { id:76, type:'mc', text:'ما المعيار الثاني من معايير التفكير النقدي السبعة؟', options:['أ. الوضوح','ب. الصحة أو الصواب','ج. الدقة','د. الربط بالموضوع'], answer:'ب. الصحة أو الصواب', explain:'الترتيب: 1-الوضوح 2-الصحة/الصواب 3-الدقة 4-الربط 5-العمق 6-اتساع الأفق 7-المنطق.' },
+  { id:77, type:'mc', text:'أيٌّ من التالي يُجسّد بشكل أكثر دقة خاصية "الاستقلالية" كصفة من صفات المفكر الناقد؟', options:['أ. الاعتماد التام على آراء الآخرين دون مراجعة','ب. التفكير بشكل مستقل وعدم التبعية العمياء','ج. رفض كل المعلومات من الآخرين','د. قبول كل ما تقوله السلطة دون تمحيص'], answer:'ب. التفكير بشكل مستقل وعدم التبعية العمياء', explain:'الاستقلالية تعني حرية التفكير والاستقلال في الرأي دون تبعية عمياء.' },
+  { id:78, type:'mc', text:'أيٌّ مما يلي يُعبّر عن "التفكير المعقول" في مقارنة التفكير النقدي وغير النقدي؟', options:['أ. الاعتماد على العاطفة في البحث عن الحقيقة','ب. الاعتماد على العقل في البحث، والعواطف ليست دليلاً','ج. الاعتماد على الحدس وحده','د. التسليم لرأي الأغلبية دائماً'], answer:'ب. الاعتماد على العقل في البحث، والعواطف ليست دليلاً', explain:'هذا تعريف التفكير المعقول، ومقابله التفكير العاطفي ضمن التفكير غير النقدي.' },
+  { id:79, type:'mc', text:'ما الخطوة الثالثة في خطوات التفكير النقدي وفق حل المشكلة؟', options:['أ. جمع المعلومات والبيانات','ب. تحليل ونقد الآراء','ج. البرهنة على صحة الحكم','د. جمع المزيد من المعلومات'], answer:'ج. البرهنة على صحة الحكم', explain:'الترتيب: جمع المعلومات ← تحليل ونقد الآراء ← البرهنة على الحكم ← جمع المزيد.' },
+  { id:80, type:'mc', text:'أيٌّ من التالي يُمثّل توصيفاً صحيحاً للموضوعات الجدلية الصالحة للتناول بالتفكير النقدي؟', options:['أ. موضوعات حقائقها علمية ثابتة لا تقبل الجدل','ب. موضوعات تعتمد فقط على التفضيل الشخصي','ج. موضوعات غير مُجمَع عليها وقابلة للاختلاف في الرأي','د. موضوعات تُحسم بالسلطة دون نقاش'], answer:'ج. موضوعات غير مُجمَع عليها وقابلة للاختلاف في الرأي', explain:'هذا هو الشرط الأساسي للموضوع الذي يقبل التفكير النقدي.' },
+];
+
+// ===== RENDER QUIZ =====
+function renderQuiz(filter = 'all') {
+  const container = document.getElementById('quizContainer');
+  container.innerHTML = '';
+  const filtered = filter === 'all' ? questions : questions.filter(q => q.type === filter);
+  filtered.forEach(q => {
+    const card = document.createElement('div');
+    card.className = 'q-card';
+    card.id = 'qcard-' + q.id;
+    const typeBadge = q.type === 'tf'
+      ? '<span class="q-type-badge tf">✅ صح أو خطأ</span>'
+      : '<span class="q-type-badge mc">🔵 اختيار متعدد</span>';
+    let optionsHTML = '';
+    if (q.options) {
+      optionsHTML = '<div class="q-options">' + q.options.map(o =>
+        `<div class="q-option">${o}</div>`
+      ).join('') + '</div>';
+    }
+    card.innerHTML = `
+      <div class="q-header">
+        <div class="q-num">${q.id}</div>
+        <div style="flex:1">
+          ${typeBadge}
+          <div class="q-text">${q.text}</div>
+        </div>
+      </div>
+      ${optionsHTML}
+      <button class="reveal-btn" onclick="revealAnswer(${q.id})">🔑 اكشف الإجابة النموذجية</button>
+      <div class="answer-box" id="ans-${q.id}">
+        <div class="answer-label">🏆 الإجابة النموذجية</div>
+        <div class="answer-text answer-correct">${q.answer}</div>
+        <div class="answer-explain">💡 <strong>التوضيح:</strong> ${q.explain}</div>
+      </div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+let totalRevealed = 0;
+function revealAnswer(id) {
+  const box = document.getElementById('ans-' + id);
+  if (!box.classList.contains('visible')) {
+    box.classList.add('visible');
+    totalRevealed++;
+    document.getElementById('revealedCount').textContent = totalRevealed;
+    const pct = Math.round((totalRevealed / 80) * 100);
+    document.getElementById('progressBar').style.width = pct + '%';
+  }
+}
+
+function filterQuiz(type, btn) {
+  document.querySelectorAll('.quiz-filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderQuiz(type);
+}
+
+function revealAll() {
+  document.querySelectorAll('.answer-box').forEach(box => {
+    if (!box.classList.contains('visible')) {
+      box.classList.add('visible');
+      totalRevealed++;
+    }
+  });
+  document.getElementById('revealedCount').textContent = totalRevealed;
+  document.getElementById('progressBar').style.width = '100%';
+}
+
+function hideAll() {
+  document.querySelectorAll('.answer-box').forEach(box => box.classList.remove('visible'));
+  totalRevealed = 0;
+  document.getElementById('revealedCount').textContent = 0;
+  document.getElementById('progressBar').style.width = '0%';
+}
+
+// Init quiz
+renderQuiz('all');
+</script>
+</body>
+</html>
